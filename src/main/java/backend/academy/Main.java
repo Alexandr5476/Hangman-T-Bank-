@@ -5,5 +5,12 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class Main {
     public static void main(String[] args) {
+        Game game = new Game(System.out, System.in);
+
+        boolean complexity = game.complexityChoice();
+        String word = game.wordChoice(complexity);
+        int attempts = game.attemptsChoice();
+
+        game.start(word, attempts);
     }
 }
