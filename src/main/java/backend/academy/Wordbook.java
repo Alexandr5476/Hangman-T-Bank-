@@ -1,14 +1,15 @@
 package backend.academy;
 
-import java.util.HashMap;
+import java.security.SecureRandom;
+import java.util.EnumMap;
 import java.util.Map;
-import java.util.Random;
 
-public final class Wordbook{
+public final class Wordbook {
     private final Map<Category, String[]> words;
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     public Wordbook(boolean complexity) {
-        words = new HashMap<>();
+        words = new EnumMap<>(Category.class);
         if (complexity) {
             words.put(Category.FOOD, new String[] {
                 "макароны", "фунчоза", "конфета", "винегрет"});
@@ -30,14 +31,13 @@ public final class Wordbook{
         }
     }
 
-    public String getWord (Category category) {
-        Random randomizer = new Random();
+    public String getWord(Category category) {
         String[] wordList = words.get(category);
-        return wordList[randomizer.nextInt(wordList.length)];
+        return wordList[RANDOM.nextInt(wordList.length)];
     }
+
     public String getWord() {
-        Random randomizer = new Random();
         var categoriesList = Category.values();
-        return getWord(categoriesList[randomizer.nextInt(categoriesList.length)]);
+        return getWord(categoriesList[RANDOM.nextInt(categoriesList.length)]);
     }
 }
