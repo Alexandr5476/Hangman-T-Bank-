@@ -63,8 +63,7 @@ public final class Game {
         while (input) {
             if (in.hasNextInt()) {
                 catChoice = in.nextInt();
-            }
-            else if (in.nextLine().isEmpty()) {
+            } else if (in.nextLine().isEmpty()) {
                     continue;
 
             }
@@ -82,12 +81,14 @@ public final class Game {
         String word = null;
         Wordbook wordbook = new Wordbook(complexity);
 
-        switch (catChoice) {
-            case 2 -> category = Category.DRINKS;
-            case FOR_ANIMAL_CATEGORY_INPUT -> category = Category.ANIMAL;
-            case FOR_FLOWERS_CATEGORY_INPUT -> category = Category.FLOWERS;
-            case 0 -> word = wordbook.getWord();
-            default -> word = "zzz2";
+        if (catChoice != 1) {
+            switch (catChoice) {
+                case 2 -> category = Category.DRINKS;
+                case FOR_ANIMAL_CATEGORY_INPUT -> category = Category.ANIMAL;
+                case FOR_FLOWERS_CATEGORY_INPUT -> category = Category.FLOWERS;
+                case 0 -> word = wordbook.getWord();
+                default -> word = "zzz2";
+            }
         }
         if (word == null) {
             word = wordbook.getWord(category);
@@ -157,7 +158,6 @@ public final class Game {
                     letter = in.next();
                 } else if (in.nextLine().isEmpty()) {
                         continue;
-
                 }
                 if (letter.length() == 1 && Character.isAlphabetic(letter.charAt(0))) {
                     input = false;
@@ -165,8 +165,8 @@ public final class Game {
                     out.println("Ошибка: введите букву!");
                 }
             }
-            if (gameStructure.checkLetter(letter.charAt(0))) {
-                screen.guessed(letter.charAt(0));
+            if (gameStructure.checkLetter(letter.toLowerCase().charAt(0))) {
+                screen.guessed(letter.toLowerCase().charAt(0));
             } else {
                 screen.notGuessed();
             }

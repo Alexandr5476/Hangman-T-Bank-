@@ -9,7 +9,7 @@ public final class Screen {
     private int attempts;
     private final HangmanPicture picture;
 
-    private static final int SMALL_QUANTITY_ATTEMPTS = 4;
+    private static final int SMALL_QUANTITY_ATTEMPTS = 3;
 
     public Screen(String word, int attempts) {
         this.attempts = attempts;

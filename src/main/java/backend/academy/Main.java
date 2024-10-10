@@ -11,7 +11,6 @@ public class Main {
         String word = game.wordChoice(complexity);
         int attempts = game.attemptsChoice();
 
-
         game.start(word, attempts);
     }
 }
