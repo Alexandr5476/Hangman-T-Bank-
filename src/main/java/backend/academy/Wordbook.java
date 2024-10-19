@@ -1,12 +1,13 @@
 package backend.academy;
 
-import java.security.SecureRandom;
 import java.util.EnumMap;
 import java.util.Map;
+import static backend.academy.Values.NORMAL_WORD_LENGTH;
+import static backend.academy.Values.RANDOM;
+
 
 public final class Wordbook {
     private final Map<Category, String[]> words;
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     public Wordbook(boolean complexity) {
         words = new EnumMap<>(Category.class);
@@ -33,7 +34,14 @@ public final class Wordbook {
 
     public String getWord(Category category) {
         String[] wordList = words.get(category);
-        return wordList[RANDOM.nextInt(wordList.length)];
+        if (wordList.length == 0) {
+            throw new NoSuchFieldError("Нет слов для выбора --- список слов " + category.toString() + " пустой.");
+        }
+        String word = wordList[RANDOM.nextInt(wordList.length)];
+        if (word.length() > NORMAL_WORD_LENGTH) {
+            throw new IllegalArgumentException("В списке слов " + category.toString() + " есть слишком длинное слово.");
+        }
+        return word;
     }
 
     public String getWord() {

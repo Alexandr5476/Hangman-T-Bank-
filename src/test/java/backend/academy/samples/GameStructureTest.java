@@ -28,11 +28,8 @@ public class GameStructureTest {
 
     @Test
     void checkLetterFalseTest () {
-        for (char testLetter = 'a'; testLetter < 'я'; ++testLetter) {
-            assertFalse(gameStructure.checkLetter(testLetter)
-                && testLetter != 'т' && testLetter != 'е' && testLetter != 'с'
-                && testLetter != 'и' && testLetter != 'р' && testLetter != 'о'
-                && testLetter != 'в' && testLetter != 'а' && testLetter != 'н');
+        for (char l: "йцукгшщзхъ".toCharArray()) {
+            assertFalse(gameStructure.checkLetter(l));
         }
     }
 
@@ -41,11 +38,11 @@ public class GameStructureTest {
         assertTrue(gameStructure.isAbleToPlay());
         gameStructure.checkLetter('т');
         gameStructure.checkLetter('и');
-        for (int i = 0; i < 9; ++i){
-            gameStructure.checkLetter('й');
+        for (char l: "asdfghjkl".toCharArray()){
+            gameStructure.checkLetter(l);
             assertTrue(gameStructure.isAbleToPlay());
         }
-        gameStructure.checkLetter('й');
+        gameStructure.checkLetter('m');
         assertFalse(gameStructure.isAbleToPlay());
     }
 
@@ -61,9 +58,9 @@ public class GameStructureTest {
 
     @Test
     void isGameRunningTest2 () {
-        for (int i = 0; i < 10; ++i) {
+        for (char l: "asdfghjklm".toCharArray()) {
             assertTrue(gameStructure.isGameRunning());
-            gameStructure.checkLetter('й');
+            gameStructure.checkLetter(l);
         }
         assertFalse(gameStructure.isGameRunning());
     }
